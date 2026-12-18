@@ -52,8 +52,10 @@ def _cache_dirs(profile: Path) -> list[Path]:
 def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], SourceStats]:
     stats = SourceStats(source="cache")
     findings: list[Finding] = []
+    dirs = _cache_dirs(profile)
+    log.debug("cache dirs under %s: %s", profile, dirs)
 
-    for cdir in _cache_dirs(profile):
+    for cdir in dirs:
         stats.path = f"{stats.path};{cdir}".lstrip(";")
         for f in iter_files(cdir):
             stats.files_examined += 1
@@ -68,6 +70,7 @@ def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], So
 
             key = parse_simple_key(data) if f.suffix == "_0" or fmt == "simple-cache-entry" else ""
             if key:
+                log.debug("simple-cache key %s -> %s", rel, key[:120])
                 findings.append(
                     Finding(
                         source="cache",

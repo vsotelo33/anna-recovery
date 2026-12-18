@@ -31,8 +31,10 @@ def _session_files(profile: Path) -> list[Path]:
 def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], SourceStats]:
     stats = SourceStats(source="session", path=str(profile / "Sessions"))
     findings: list[Finding] = []
+    files = _session_files(profile)
+    log.debug("session files under %s: %s", profile, files)
 
-    for f in _session_files(profile):
+    for f in files:
         stats.files_examined += 1
         data = read_bytes(f)
         if data is None:

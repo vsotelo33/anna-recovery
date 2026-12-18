@@ -104,7 +104,9 @@ def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], So
     for rel_dir, tag in STORAGE_DIRS:
         root = profile / rel_dir
         if not root.is_dir():
+            log.debug("storage dir missing: %s", root)
             continue
+        log.debug("scanning storage dir %s (%s)", root, tag)
         stats.path = f"{stats.path};{rel_dir}".lstrip(";")
 
         for f in iter_files(root):

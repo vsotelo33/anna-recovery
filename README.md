@@ -42,7 +42,12 @@ python3 main.py --profile <ruta> --list-id 4qdbQyE --output ./recovery --source 
 - `--output`: directorio de salida (default `./recovery`)
 - `--source`: `all` o lista separada por comas: `history,cache,storage,sessions`
 - `--downloads-dir`: carpeta extra opcional (descargas, temporales)
-- `--verbose`: logging de depuración
+- `--verbose`: logging de depuración en consola
+
+Cada ejecución escribe `recovery/run.log` (siempre en nivel DEBUG, con
+timestamps): qué fuente se está escaneando, directorios encontrados, claves
+de caché, errores por archivo y tiempos por fuente. Sirve para verificar que
+el programa sigue corriendo y para diagnosticar errores.
 
 ## Fuentes analizadas
 
@@ -67,6 +72,7 @@ recovery/
 ├── raw_fragments.txt      # fragmentos HTML/texto con su origen exacto
 ├── recovered_urls.txt     # todas las URLs recuperadas
 └── recovery_report.txt    # resumen: fuentes, archivos, URLs, libros, duplicados, errores
+└── run.log                # log de ejecución (DEBUG, con timestamps)
 ```
 
 Los campos vacíos significan *no recuperado* — nunca se inventa información.

@@ -53,6 +53,7 @@ def scan(profile: Path, terms: list[str]) -> tuple[list[Finding], SourceStats]:
     copied = _copy_history(profile)
     if not copied:
         stats.note = "History file not present or not readable"
+        log.warning("%s: %s", stats.path, stats.note)
         return findings, stats
     db_path, tmp = copied
 
