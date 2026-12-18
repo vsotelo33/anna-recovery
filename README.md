@@ -11,11 +11,15 @@ de Anna's Archive (por defecto `4qdbQyE`).
 
 ## Uso
 
-```bash
-# macOS / Linux (usa python3)
-python3 main.py --profile "$HOME/Library/Application Support/BraveSoftware/Brave-Browser/Default" --list-id 4qdbQyE
+**macOS / Linux**
 
-# Windows (CMD / PowerShell)
+```bash
+python3 main.py --profile "$HOME/Library/Application Support/BraveSoftware/Brave-Browser/Default" --list-id 4qdbQyE
+```
+
+**Windows** (CMD / PowerShell)
+
+```
 py main.py --profile "%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data\Default" --list-id 4qdbQyE
 ```
 
@@ -32,12 +36,13 @@ Si no se indica `--profile`, se autodetectan los perfiles de Brave:
 ### Opciones
 
 ```bash
-python main.py --profile <ruta> --list-id 4qdbQyE \   # usa python3 en macOS/Linux
-    --output ./recovery \
-    --source all \                  # o: history,cache,storage,sessions
-    --downloads-dir ~/Downloads \   # carpeta extra opcional
-    --verbose
+python3 main.py --profile <ruta> --list-id 4qdbQyE --output ./recovery --source all --downloads-dir ~/Downloads --verbose
 ```
+
+- `--output`: directorio de salida (default `./recovery`)
+- `--source`: `all` o lista separada por comas: `history,cache,storage,sessions`
+- `--downloads-dir`: carpeta extra opcional (descargas, temporales)
+- `--verbose`: logging de depuración
 
 ## Fuentes analizadas
 
@@ -91,14 +96,17 @@ No hace falta tener Brave instalado. Los tests generan un perfil sintético
 y verifican la pipeline completa:
 
 ```bash
-python -m unittest discover -s tests      # python3 en macOS/Linux
+python3 -m unittest discover -s tests
 ```
 
 Para una demo end-to-end con salida real en `./recovery_demo/`:
 
 ```bash
-python -m tests.fixture                                    # crea ./demo_profile
-python main.py --profile ./demo_profile/Brave-Browser/Default --output ./recovery_demo
+python3 -m tests.fixture
+```
+
+```bash
+python3 main.py --profile ./demo_profile/Brave-Browser/Default --output ./recovery_demo
 ```
 
 El perfil sintético incluye History SQLite, una entrada Simple Cache con
