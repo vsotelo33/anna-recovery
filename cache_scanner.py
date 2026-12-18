@@ -57,6 +57,8 @@ def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], So
         stats.path = f"{stats.path};{cdir}".lstrip(";")
         for f in iter_files(cdir):
             stats.files_examined += 1
+            if stats.files_examined % 500 == 0:
+                print(f"    ... cache: {stats.files_examined} archivos", flush=True)
             data = read_bytes(f)
             if data is None:
                 stats.files_inaccessible += 1

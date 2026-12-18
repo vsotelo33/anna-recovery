@@ -114,6 +114,8 @@ def scan(profile: Path, terms: list[str], byte_terms) -> tuple[list[Finding], So
                 continue
             seen_files.add(f)
             stats.files_examined += 1
+            if stats.files_examined % 500 == 0:
+                print(f"    ... storage: {stats.files_examined} archivos", flush=True)
             data = read_bytes(f)
             if data is None:
                 stats.files_inaccessible += 1
