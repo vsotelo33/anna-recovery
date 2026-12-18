@@ -152,6 +152,14 @@ def main(argv=None) -> int:
             )
             for err in s.errors:
                 log.error("%s: %s", name, err)
+            if s.files_inaccessible:
+                msg = (
+                    f"{s.files_inaccessible} archivos bloqueados en {name}. "
+                    "Normalmente es Brave abierto: cierralo por completo "
+                    "(incluidos procesos en segundo plano) y reintenta."
+                )
+                print(f"    [!] {msg}")
+                log.warning(msg)
 
     if args.downloads_dir:
         log.info("scanning extra dir %s", args.downloads_dir)

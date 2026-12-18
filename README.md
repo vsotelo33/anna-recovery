@@ -32,6 +32,12 @@ Si no se indica `--profile`, se autodetectan los perfiles de Brave:
 > Recomendado: cerrar Brave antes de analizar el perfil original, o pasar como
 > `--profile` una copia del directorio del perfil. La herramienta nunca
 > escribe sobre las fuentes: `History` se copia a un temporal antes de abrirlo.
+>
+> **Windows**: Brave mantiene los archivos de caché (`data_0`..`data_4`)
+> bloqueados incluso con la ventana cerrada si quedan procesos activos —
+> verás `Permission denied`/`[Errno 13]`. Desactiva *"Continuar ejecutando
+> apps en segundo plano"* en `brave://settings/system` o finaliza los
+> procesos `brave.exe` en el Administrador de tareas y reintenta.
 
 ### Opciones
 
